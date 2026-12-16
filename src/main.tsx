@@ -30,6 +30,7 @@ const windowKind = searchParams.get("window");
 const isSettingsWindow = windowKind === "settings";
 const isFeatureWindow = windowKind === "feature";
 const isDocWindow = windowKind === "doc";
+const isOpenUiDemoWindow = windowKind === "openui-demo";
 
 // `performance.now()` is measured from navigation start, so these numbers cover
 // index.html + main.tsx module loading too, not just the boot chain. `boot` is a
@@ -44,6 +45,26 @@ async function boot() {
 	void initLogger();
 	logger.info("op start frontend_boot");
 	bootStage("entry");
+
+	if (isOpenUiDemoWindow) {
+		const { OpenUiDemoRoot } = await import(
+			"@/components/agent/openui-demo-root"
+		);
+		const root = document.getElementById("root") as HTMLElement;
+		ReactDOM.createRoot(root).render(
+			<React.StrictMode>
+				<I18nextProvider i18n={i18n}>
+					<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+						<TooltipProvider delayDuration={300}>
+							<OpenUiDemoRoot />
+							<Toaster />
+						</TooltipProvider>
+					</ThemeProvider>
+				</I18nextProvider>
+			</React.StrictMode>,
+		);
+		return;
+	}
 
 	// Host XDG settings.json (migrates legacy localStorage once).
 	await ensureSettingsLoaded();

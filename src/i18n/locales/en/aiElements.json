@@ -81,6 +81,12 @@
 		"copy": "Copy code",
 		"download": "Download code"
 	},
+	"openui": {
+		"viewSource": "View OpenUI",
+		"hideSource": "Hide OpenUI",
+		"importFailed": "Failed to import citation",
+		"selectedEvidence": "Cited evidence: {{detail}}"
+	},
 	"promptInput": {
 		"placeholder": "What would you like to know?",
 		"uploadFiles": "Upload files",

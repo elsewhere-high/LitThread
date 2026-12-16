@@ -12,6 +12,7 @@ import {
 import { useTranslation } from "react-i18next";
 import type { BundledLanguage } from "shiki";
 import { Streamdown } from "streamdown";
+import { OpenUiBlock } from "@/components/agent/openui-block";
 import { Button } from "@/components/ui/button";
 import {
 	Tooltip,
@@ -127,6 +128,10 @@ export function PlainCodeBlock({
 				plugins={{ mermaid }}
 			>{`\`\`\`mermaid\n${code}\n\`\`\``}</Streamdown>
 		);
+	}
+
+	if (language === "openui" || language === "openui-lang") {
+		return <OpenUiBlock code={code} />;
 	}
 
 	return <PlainCodeBlockView code={code} language={language} />;

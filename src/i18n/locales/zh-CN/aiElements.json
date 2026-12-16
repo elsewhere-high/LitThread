@@ -81,6 +81,12 @@
 		"copy": "复制代码",
 		"download": "下载代码"
 	},
+	"openui": {
+		"viewSource": "查看 OpenUI",
+		"hideSource": "隐藏 OpenUI",
+		"importFailed": "导入文献失败",
+		"selectedEvidence": "已引用证据：{{detail}}"
+	},
 	"promptInput": {
 		"placeholder": "想了解些什么？",
 		"uploadFiles": "上传文件",
